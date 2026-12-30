@@ -2,7 +2,7 @@
 
 What's next for courtpipe, in order. Check items off as they land and add the date. The rules in `CLAUDE.md` apply to every step: write the spec before scoring, use only pre-decision features, beat the best baseline with an interval above zero, and publish negative results.
 
-Last updated 2026-11-20.
+Last updated 2026-12-30.
 
 ## Now
 
@@ -16,6 +16,7 @@ Last updated 2026-11-20.
 
 - [ ] **Settlement track: two-reader hand audit.** 150 rows in `docs/idb/audit_sample.csv`, with the rubric in `docs/idb/AUDIT_RUBRIC.md`. Code 13 counts as a validated settlement label only if the Wilson lower bound on precision is above 0.5. Update `docs/idb/RESULTS.md` and the README with the outcome either way.
 - [ ] **Motion to dismiss: first real score.** Once the funnel shows labeled motions on both sides of the split, ideally with 40 or more training motions per case type so the baselines don't fall back to a constant (`docs/mtd/EVALUATION.md`), read the gates in the last Kaggle run's `results/` (`scripts/kaggle-mtd.sh pull`), and put the funnel and result in the README. Scores from a small extract are progress, not results.
+- [ ] **Plausibility-standard wording (descriptive track).** Spec `docs/semantic/SPEC.md` and code `analysis/semantic/` added 2026-12-30, tested on made-up examples only. Not a prediction track: ruling text never feeds a model, and `tests/test_semantic_isolation.py` enforces it. Steps, in order: (1) Adam approves the spec or amends it and settles its open decisions; (2) set up data access for 2016-2023 district opinions that cite Twombly or Iqbal and rule on 12(b)(6), without running at the same time as the Kaggle MTD fetch on the same CourtListener account; (3) place the embedding weights locally and pin `MODEL_REVISION`; (4) draw the 300-opinion pilot (seed 20261230) and publish the leave-out record; (5) hand-check 50 passages and continue only at 45 or more right; (6) cluster, run the stability, boilerplate, and same-judge checks, and publish the result whatever it shows.
 - [ ] **Motion to dismiss: two-reader label audit.** Generate the 120-row sample on a local machine (`courtpipe evaluate-mtd --audit-out ...`). Never upload it, because it contains docket IDs. Labels are usable only if the 95% Wilson lower bound is above 0.80 and kappa is at least 0.60.
 
 ## Later
