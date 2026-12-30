@@ -11,6 +11,7 @@ Predicting outcomes in federal litigation against corporate defendants. The repo
 | Settlement at filing (FJC IDB) | `analysis/idb_*.py` | `docs/idb/SPEC.md`, `docs/idb/EVALUATION.md` | `docs/idb/RESULTS.md` — modeling gate FAILS (negative result) |
 | Motion to dismiss (RECAP) | `analysis/mtd/` | `docs/mtd/SPEC.md`, `docs/mtd/EVALUATION.md` | fixture only until live extract |
 | Appeal reversal (bulk opinions) | `analysis/appeal/` | `docs/appeal-reversal-spec.md` | fixture only until live extract |
+| Plausibility-standard wording (descriptive, not predictive) | `analysis/semantic/` | `docs/semantic/SPEC.md` (awaiting Adam's approval) | none; no data collected |
 | Opinion outcome labeler (original ETL) | `etl/`, `analysis/model.py` | — | extraction, not prediction |
 | Securities class actions (Stanford SCAC) | — | `docs/SPEC.md`, `docs/EVALUATION.md` | shelved; not being pursued |
 
