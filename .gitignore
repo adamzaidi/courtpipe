@@ -42,6 +42,8 @@ data/model-eval/*
 data/idb/
 data/cache/
 data/bulk/
+# Semantic track: candidate opinions, passages, audit sheets, local model weights
+data/semantic/
 
 # Keep reference / static tables only
 !data/reference-tables/**

@@ -24,6 +24,14 @@ dependencies = [
 dev = [
   "pytest>=8.0",
 ]
+# Descriptive plausibility-standard track only (docs/semantic/SPEC.md). Kept out of the
+# default install so the Kaggle MTD fetch, which installs courtpipe from a branch head,
+# never pulls a model stack. The NumPy <2 pin in `dependencies` still applies.
+semantic = [
+  "sentence-transformers==3.0.1",
+  "transformers==4.41.2",
+  "torch>=2.2,<2.5",
+]
 
 [project.scripts]
 courtpipe = "courtpipe.cli:main"
@@ -35,6 +43,7 @@ packages = [
   "analysis",
   "analysis.mtd",
   "analysis.appeal",
+  "analysis.semantic",
   "vis",
   "utils",
 ]
